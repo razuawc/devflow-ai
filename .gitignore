@@ -1,0 +1,64 @@
+# Python
+backend/__pycache__/
+backend/.venv/
+backend/.venv*/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Node
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Environment
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+deploy/docker/data/
+
+# Storage
+backend/storage/uploads/
+
+# Logs
+*.log
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+coverage/
+
+# TypeScript
+frontend/tsconfig.tsbuildinfo
+
+# Temp
+claude-skills-temp/
+
+# opencode skills (development tools, not project source)
+.opencode/skills/
+
+# Windows cache
+*.pyc
+
+# Generated
+__pypackages__/
