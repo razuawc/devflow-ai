@@ -237,7 +237,7 @@ export function DataTable<TData>({
             {isLoading ? (
               Array.from({ length: 5 }).map((_, rowIdx) => (
                 <TableRow key={rowIdx}>
-                  {(enableRowSelection ? columns.length + 1 : columns.length).map((_, colIdx) => (
+                  {Array.from({ length: enableRowSelection ? columns.length + 1 : columns.length }).map((_, colIdx) => (
                     <TableCell key={colIdx}>
                       <Skeleton className="h-4 w-full" />
                     </TableCell>

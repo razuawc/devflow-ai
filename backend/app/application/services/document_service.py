@@ -335,7 +335,7 @@ class DocumentService:
             "summary": doc.summary,
             "has_embedding": bool(doc.embedding),
             "url": self.storage.get_url(doc.file_path),
-            "metadata": doc.metadata,
+            "metadata": doc.extra_metadata,
             "created_at": doc.created_at.isoformat() if doc.created_at else None,
             "updated_at": doc.updated_at.isoformat() if doc.updated_at else None,
         }

@@ -1,7 +1,7 @@
 "use client"
 
 import { create } from "zustand"
-import { persist } from "zustand/middleware"
+import { persist, type PersistOptions } from "zustand/middleware"
 import api from "@/lib/axios"
 import type { User } from "@/types"
 
@@ -30,7 +30,7 @@ interface AuthState {
 
 export const useAuth = create<AuthState>()(
   persist(
-    (set, get) => ({
+    (set: (partial: Partial<AuthState>) => void, get: () => AuthState) => ({
       user: null,
       isLoading: false,
       isAuthenticated: false,
@@ -117,7 +117,7 @@ export const useAuth = create<AuthState>()(
     }),
     {
       name: "auth-storage",
-      partialize: (state) => ({
+      partialize: (state: AuthState) => ({
         user: state.user,
         isAuthenticated: state.isAuthenticated,
       }),

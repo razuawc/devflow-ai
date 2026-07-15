@@ -61,7 +61,7 @@ class UserResponse(BaseModel):
             created_at=user.created_at,
             updated_at=user.updated_at,
             preferences=user.preferences,
-            metadata=user.metadata,
+            metadata=user.extra_metadata,
         )
 
 

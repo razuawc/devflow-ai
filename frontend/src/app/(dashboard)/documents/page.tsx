@@ -15,6 +15,7 @@ import {
   File,
   FileSpreadsheet,
   FileCode,
+  ImageIcon,
 } from "lucide-react"
 import {
   Card,
@@ -41,8 +42,8 @@ import type { Document } from "@/types"
 
 const fileIcons: Record<string, React.ElementType> = {
   "application/pdf": FileText,
-  "image/png": Image,
-  "image/jpeg": Image,
+  "image/png": ImageIcon,
+  "image/jpeg": ImageIcon,
   "text/csv": FileSpreadsheet,
   "application/json": FileCode,
 }

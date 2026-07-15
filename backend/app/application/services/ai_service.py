@@ -244,7 +244,7 @@ class AIService:
                 system_prompt=conv.system_prompt,
                 total_tokens=conv.total_tokens,
                 total_cost=conv.total_cost,
-                metadata=conv.metadata,
+                metadata=conv.extra_metadata,
                 created_at=conv.created_at,
                 updated_at=conv.updated_at,
                 message_count=len(conv.messages),

@@ -14,7 +14,7 @@ interface ChatMessageProps {
 
 function MarkdownRenderer({ content }: { content: string }) {
   const lines = content.split('\n')
-  const elements: JSX.Element[] = []
+  const elements: React.ReactNode[] = []
   let inCodeBlock = false
   let codeBlockContent = ''
   let codeBlockLanguage = ''

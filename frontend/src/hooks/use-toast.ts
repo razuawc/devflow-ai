@@ -1,32 +1,32 @@
 "use client"
 
-import { toast } from "sonner"
+import { toast as sonnerToast } from "sonner"
 
-export { toast as useToast }
+export { sonnerToast as toast }
 
 export function useToast() {
   return {
-    toast: toast,
+    toast: sonnerToast,
     success: (message: string, description?: string) => {
-      toast.success(message, { description })
+      sonnerToast.success(message, { description })
     },
     error: (message: string, description?: string) => {
-      toast.error(message, {
+      sonnerToast.error(message, {
         description,
         duration: 6000,
       })
     },
     warning: (message: string, description?: string) => {
-      toast.warning(message, { description })
+      sonnerToast.warning(message, { description })
     },
     info: (message: string, description?: string) => {
-      toast.info(message, { description })
+      sonnerToast.info(message, { description })
     },
     loading: (message: string) => {
-      return toast.loading(message)
+      return sonnerToast.loading(message)
     },
     dismiss: (toastId?: string) => {
-      toast.dismiss(toastId)
+      sonnerToast.dismiss(toastId)
     },
     promise: <T>(
       promise: Promise<T>,
@@ -36,7 +36,7 @@ export function useToast() {
         error: string
       },
     ) => {
-      return toast.promise(promise, messages)
+      return sonnerToast.promise(promise, messages)
     },
   }
 }

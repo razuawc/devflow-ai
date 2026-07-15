@@ -58,7 +58,7 @@ class BillingService:
             current_period_end=sub.current_period_end,
             trial_end=sub.trial_end,
             canceled_at=sub.canceled_at,
-            metadata=sub.metadata,
+            metadata=sub.extra_metadata,
             created_at=sub.created_at,
             updated_at=sub.updated_at,
         )

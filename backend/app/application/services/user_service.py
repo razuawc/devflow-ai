@@ -47,7 +47,7 @@ class UserService:
             organization_id=data.organization_id,
             is_active=data.is_active,
             preferences=data.preferences or {},
-            metadata=data.metadata or {},
+            extra_metadata=data.metadata or {},
         )
         self.db.add(user)
         await self.db.flush()

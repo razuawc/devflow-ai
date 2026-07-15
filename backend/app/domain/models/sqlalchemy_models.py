@@ -33,7 +33,7 @@ class Organization(Base, TimestampMixin, SoftDeleteMixin):
     stripe_subscription_id: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     settings: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True, default=dict)
     max_users: Mapped[int] = mapped_column(Integer, default=10, nullable=False)
-    metadata: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True, default=dict)
+    extra_metadata: Mapped[Optional[dict]] = mapped_column("metadata", JSONB, nullable=True, default=dict)
 
     users: Mapped[list[User]] = relationship("User", back_populates="organization")
 
@@ -58,7 +58,7 @@ class User(Base, TimestampMixin, SoftDeleteMixin):
     login_attempts: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     locked_until: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
     preferences: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True, default=dict)
-    metadata: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True, default=dict)
+    extra_metadata: Mapped[Optional[dict]] = mapped_column("metadata", JSONB, nullable=True, default=dict)
 
     organization: Mapped[Optional[Organization]] = relationship("Organization", back_populates="users")
     oauth_accounts: Mapped[list[OAuthAccount]] = relationship("OAuthAccount", back_populates="user", cascade="all, delete-orphan")
@@ -133,7 +133,7 @@ class AIConversation(Base, TimestampMixin, SoftDeleteMixin):
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     model: Mapped[str] = mapped_column(String(100), nullable=False)
     system_prompt: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    metadata: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True)
+    extra_metadata: Mapped[Optional[dict]] = mapped_column("metadata", JSONB, nullable=True)
     total_tokens: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     total_cost: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
 
@@ -149,7 +149,7 @@ class AIMessage(Base, TimestampMixin):
     tokens: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     cost: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
     model: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
-    metadata: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True)
+    extra_metadata: Mapped[Optional[dict]] = mapped_column("metadata", JSONB, nullable=True)
 
     conversation: Mapped[AIConversation] = relationship("AIConversation", back_populates="messages")
 
@@ -168,7 +168,7 @@ class Document(Base, TimestampMixin, SoftDeleteMixin):
     content_text: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     summary: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     embedding: Mapped[Optional[list]] = mapped_column(ARRAY(Float), nullable=True)
-    metadata: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True)
+    extra_metadata: Mapped[Optional[dict]] = mapped_column("metadata", JSONB, nullable=True)
 
 class PromptTemplate(Base, TimestampMixin, SoftDeleteMixin):
     __tablename__ = "prompt_templates"
@@ -216,7 +216,7 @@ class Subscription(Base, TimestampMixin):
     current_period_end: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
     trial_end: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
     canceled_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
-    metadata: Mapped[Optional[dict]] = mapped_column(JSONB, nullable=True)
+    extra_metadata: Mapped[Optional[dict]] = mapped_column("metadata", JSONB, nullable=True)
 
 class FeatureFlag(Base, TimestampMixin):
     __tablename__ = "feature_flags"
